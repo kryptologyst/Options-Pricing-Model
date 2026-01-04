@@ -1,0 +1,96 @@
+# Configuration for Options Pricing Model
+
+# Model parameters
+model:
+  black_scholes:
+    enabled: true
+    precision: 1e-6
+  
+  monte_carlo:
+    enabled: true
+    default_simulations: 100000
+    max_simulations: 1000000
+    seed: 42
+  
+  greeks:
+    enabled: true
+    precision: 1e-6
+
+# Data generation
+data:
+  synthetic:
+    enabled: true
+    seed: 42
+    default_spot: 100.0
+    default_volatility: 0.2
+    default_drift: 0.05
+  
+  volatility_surface:
+    strikes_range: [80, 120]
+    strike_step: 5
+    expirations: [30, 60, 90, 180]  # days
+    smile_strength: 0.1
+
+# Evaluation
+evaluation:
+  pricing_metrics:
+    enabled: true
+    tolerance: 1e-6
+  
+  greeks_metrics:
+    enabled: true
+    tolerance: 1e-6
+  
+  arbitrage_checks:
+    enabled: true
+    butterfly_check: true
+    calendar_check: true
+
+# Risk management
+risk:
+  max_position_size: 1000000
+  max_volatility: 1.0
+  max_time_to_expiry: 5.0
+  transaction_cost: 0.01
+
+# Visualization
+visualization:
+  plotly:
+    theme: "plotly_white"
+    colors:
+      primary: "#1f77b4"
+      secondary: "#ff7f0e"
+      success: "#2ca02c"
+      warning: "#d62728"
+      info: "#9467bd"
+  
+  charts:
+    default_width: 800
+    default_height: 600
+    show_grid: true
+    show_legend: true
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/options_pricing.log"
+  max_size: 10485760  # 10MB
+  backup_count: 5
+
+# Demo settings
+demo:
+  streamlit:
+    page_title: "Options Pricing Model"
+    page_icon: "📈"
+    layout: "wide"
+    sidebar_state: "expanded"
+  
+  default_parameters:
+    spot_price: 100.0
+    strike_price: 105.0
+    time_to_expiry: 1.0
+    risk_free_rate: 0.05
+    volatility: 0.2
+    option_type: "call"
+    option_style: "european"
